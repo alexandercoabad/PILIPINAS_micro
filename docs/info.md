@@ -9,15 +9,15 @@ The word **PILIPINAS** in green seven-segment letters on a standard VGA monitor 
 This is the **text half** of the earlier 1x2 "PILIPINAS waving" design (the flag is a separate micro tile). A micro tile has
 only `clk`, `rst_n`, `ui_in` and `uo_out`, so the slanted-segment geometry of the original is replaced by blocks:
 
-- nine cells of **64 x 80 pixels**, one per letter, near the bottom of the screen (word about x = 32..591, y = 398..469);
+- nine cells of **64 x 80 pixels**, one per letter, with the word **centred on the screen** (x = 40..599, y = 204..275);
 - each segment is a block of 8-pixel units: bars are 8 pixels thick, horizontal bars 32 pixels long, vertical bars 24 pixels;
 - the letters appear **one at a time, one every 8 frames** (P, I, L, I, P, I, N, A, S), then the **whole word stays lit for
   7 x 8 frames**, then it starts again (the 4-bit stage is bits 6..3 of a 7-bit frame counter; stage 9 and up = whole word);
 - letters: P = a b e f g, I = b c, L = d e f, N = a b c e f, A = a b c e f g, S = a c d f g (the same glyph table as the original).
 
-The line is counted as 25 units of 32 pixels (`u` = 0..24 and `c` = 0..31), so there is no 10-bit horizontal counter: hsync is
-exactly three units (`u` = 20..22), a cell is two units and the letter number is `u / 2`. The row counter `vy` counts 0..524,
-`vy` = 0 is screen line 390, vsync is low at `vy` = 100, 101. The outputs are registered, so everything is delayed by one clock.
+The line is counted in 100 blocks of 8 pixels (`p` = pixel, `kk` = block in the cell, `dg` = cell number), so there is no 10-bit
+horizontal counter: hsync is exactly 12 blocks (77..88) and a glyph is the first 6 blocks of its cell. `hx` = 0 is screen x = 40.
+The row counter `vy` counts 0..524, `vy` = 0 is screen line 196, vsync is low at `vy` = 294, 295. The outputs are registered, so everything is delayed by one clock.
 
 ## How to test
 

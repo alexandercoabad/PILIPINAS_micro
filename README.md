@@ -6,12 +6,18 @@ The word PILIPINAS in green 7-segment letters on a VGA monitor, for the **GF180M
 This is the text half of the 1x2 "PILIPINAS waving" design: the letters light up one at a time (one every 8 frames) and then the
 whole word stays lit. The flag is the other half (a separate micro tile). Discord: `alexandercoabad_25756`.
 
+Link to VGA Playground: https://vga-playground.com/?repo=https://github.com/alexandercoabad/PILIPINAS_micro
+
 - [Datasheet](docs/info.md), `src/project.v` (one file, `tt_um_alexandercoabad_pilipinas_micro`)
 - `ui[0]` = 1 shows the whole word at once; outputs use the Tiny VGA PMOD pin order
 - `test/`: `make -B` checks VGA timing and every pixel of a frame, and the letter stages, against a Python model
 - Estimated size: about 4,500 um2 of standard cells (yosys estimate scaled from the flag tile, which is about 25 % larger), against a micro tile of 151 x 67 um (10,076 um2 die). The estimate is rough: check the utilisation in the GDS action summary.
 
 ![PILIPINAS](docs/pilipinas_preview.png)
+
+Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/PILIPINAS_micro/tinytapeout.oas&pdk=gf180mcuD
+<img width="2764" height="1264" alt="image" src="https://github.com/user-attachments/assets/ab5425a7-416e-4190-b6e6-41a02df4fac0" />
+
 
 ## What is Tiny Tapeout?
 
